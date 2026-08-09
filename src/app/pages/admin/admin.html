@@ -1,0 +1,81 @@
+<div class="admin-container">
+  <h2>Administration</h2>
+
+  @if (message()) {
+    <p class="message">{{ message() }}</p>
+  }
+
+  <section>
+    <h3>Utilisateurs</h3>
+    @if (usersResource.value(); as users) {
+      <table>
+        <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th></th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (user of users; track user.id) {
+            <tr>
+              <td>{{ user.username }}</td>
+              <td>{{ user.email }}</td>
+              <td><span class="role-tag">{{ user.role }}</span></td>
+              <td><button class="danger-btn" (click)="deleteUser(user.id)">Supprimer</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+
+  <section>
+    <h3>Équipes</h3>
+    @if (teamsResource.value(); as teams) {
+      <table>
+        <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Créée par</th>
+          <th></th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (team of teams; track team.id) {
+            <tr>
+              <td>{{ team.name }}</td>
+              <td>{{ team.createdBy.username }}</td>
+              <td><button class="danger-btn" (click)="deleteTeam(team.id)">Supprimer</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+
+  <section>
+    <h3>Projets</h3>
+    @if (projectsResource.value(); as projects) {
+      <table>
+        <thead>
+        <tr>
+          <th>Titre</th>
+          <th>Équipe</th>
+          <th></th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (project of projects; track project.id) {
+            <tr>
+              <td>{{ project.title }}</td>
+              <td>{{ project.team.name }}</td>
+              <td><button class="danger-btn" (click)="deleteProject(project.id)">Supprimer</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</div>

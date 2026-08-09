@@ -1,0 +1,32 @@
+<div class="leaderboard-container">
+  <h2> Classement</h2>
+
+  @if (leaderboardResource.isLoading()) {
+    <p>Chargement du classement...</p>
+  }
+
+  @if (leaderboardResource.error()) {
+    <p class="error">Erreur lors du chargement du classement</p>
+  }
+
+  @if (leaderboardResource.value(); as entries) {
+    @if (entries.length === 0) {
+      <p>Aucun projet évalué pour le moment.</p>
+    } @else {
+      @for (entry of entries; track entry.projectTitle; let i = $index) {
+        <tr [class.winner-row]="i === 0">
+          <td>{{ i + 1 }}</td>
+          <td>
+            {{ entry.teamName }}
+            @if (i === 0) {
+              <span class="winner-badge"> GAGNANT</span>
+            }
+          </td>
+          <td>{{ entry.projectTitle }}</td>
+          <td>{{ entry.averageScore }} / 20</td>
+          <td>{{ entry.numberOfEvaluations }}</td>
+        </tr>
+      }
+    }
+  }
+</div>

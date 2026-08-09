@@ -1,0 +1,55 @@
+<div class="teams-container">
+  <h2>Équipes</h2>
+
+  <div class="actions-bar">
+    <form [formGroup]="createTeamForm" (ngSubmit)="onCreateTeam()" class="inline-form">
+      <input type="text" formControlName="name" placeholder="Nom de l'équipe">
+      <button type="submit" [disabled]="createTeamForm.invalid">Créer une équipe</button>
+    </form>
+
+    <button class="leave-btn" (click)="onLeaveTeam()">Quitter mon équipe</button>
+  </div>
+
+  @if (message()) {
+    <p class="success">{{ message() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  @if (teamsResource.isLoading()) {
+    <p>Chargement...</p>
+  }
+
+  @if (teamsResource.value(); as teams) {
+    <div class="teams-grid">
+      @for (team of teams; track team.id) {
+        <div class="team-card">
+          <h3>{{ team.name }}</h3>
+          <p>Créée par : {{ team.createdBy.username }}</p>
+
+          <div class="card-actions">
+            <button (click)="onJoinTeam(team.id)">Rejoindre</button>
+            <button class="secondary-btn" (click)="toggleMembers(team.id)">
+              {{ selectedTeamId() === team.id ? 'Masquer les membres' : 'Voir les membres' }}
+            </button>
+          </div>
+
+          @if (selectedTeamId() === team.id) {
+            <div class="members-panel">
+              @if (isLoadingMembers()) {
+                <p>Chargement des membres...</p>
+              } @else if (selectedTeamDetail(); as detail) {
+                <ul>
+                  @for (member of detail.members; track $index) {
+                    <li>{{ member }}</li>
+                  }
+                </ul>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

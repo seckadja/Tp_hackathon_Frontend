@@ -1,0 +1,46 @@
+.leaderboard-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+th {
+  background: #1e293b;
+  color: white;
+}
+
+tr:nth-child(1) td:first-child {
+  font-weight: bold;
+  color: #ca8a04;
+}
+
+.error {
+  color: red;
+}
+.winner-row {
+  background: #fefce8;
+}
+
+.winner-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.2rem 0.6rem;
+  background: linear-gradient(135deg, #facc15, #ca8a04);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 12px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}

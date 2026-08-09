@@ -1,1 +1,38 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --ink: #14171F;
+  --paper: #F7F7F5;
+  --signal: #16A34A;
+  --signal-dark: #15803D;
+  --ember: #FF4D3D;
+  --gold: #F5B700;
+  --ink-soft: #6B7280;
+  --border: #E2E2E0;
+  --radius: 8px;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
+}
+
+button {
+  font-family: var(--font-body);
+  font-weight: 500;
+}/* You can add global styles to this file, and also import other style files */

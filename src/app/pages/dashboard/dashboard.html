@@ -1,0 +1,28 @@
+<div class="dashboard">
+  <h2>Bienvenue, {{ authService.currentUsername() }} </h2>
+  <p>Votre rôle : <strong>{{ authService.currentRole() }}</strong></p>
+
+  <div class="quick-links">
+    <a routerLink="/teams" class="card">
+      <h3>Équipes</h3>
+      <p>Créer ou rejoindre une équipe</p>
+    </a>
+
+    <a routerLink="/projects" class="card">
+      <h3>Projets</h3>
+      <p>Soumettre ou consulter les projets</p>
+    </a>
+
+    <a routerLink="/leaderboard" class="card">
+      <h3>Classement</h3>
+      <p>Voir le classement général</p>
+    </a>
+
+    @if (authService.currentRole() === 'JURY') {
+      <a routerLink="/jury" class="card">
+        <h3>Évaluation</h3>
+        <p>Noter les projets soumis</p>
+      </a>
+    }
+  </div>
+</div>
